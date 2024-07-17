@@ -2,7 +2,7 @@
 
 ### Log to *journald*
 
-As far as I know (based on [WireGuard's documentation](https://www.wireguard.com/quickstart/#debug-info), a Linux/Unix distribution must have WireGuard as kernel module in order to emit kernel logs.
+As far as I know (based on [WireGuard's documentation](https://www.wireguard.com/quickstart/#debug-info)), a Linux/Unix distribution must have WireGuard as kernel module in order to emit kernel logs.
 
 The information in WireGuard's documentation does not provide a persistent dynamic logging configuration; i.e., when you reboot, WireGuard kernal logging does not start back up.
 Use the following method instead to continue logging even after rebooting.
