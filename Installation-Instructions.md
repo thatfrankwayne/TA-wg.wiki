@@ -108,11 +108,11 @@ If your Linux uses *systemd*, the above *journald* input stanza will be sufficie
 
 1. Upgrade Splunk to version 9.1 to support `[journald://]` inputs.
 2. (optional) Stop sending WireGuard kernel messages to syslog.
-    a. Remove `ForwardToSyslog=on` from `/etc/systemd/journald.conf`.
-    b. Restart `systemd-journald`.
+    1. Remove `ForwardToSyslog=on` from `/etc/systemd/journald.conf`.
+    2. Restart `systemd-journald`.
 3. Disable the file monitor for WireGuard kernel events (`[monitor:///var/log/wireguard]`).
-    a. If there is no `disabled = false` in your `local/inputs.conf`, this should happen automatically.
-    b. Adjust the `disabled` setting in `local/inputs.conf` to be `true` if it is set to `false`.
+    1. If there is no `disabled = false` in your `local/inputs.conf`, this should happen automatically.
+    2. Adjust the `disabled` setting in `local/inputs.conf` to be `true` if it is set to `false`.
 4. Specify the index for the new `[journald://wireguard]` stanza in your 'local/inputs.conf` at the forwarder.
 
 If you are logging to a file and are using Splunk 9.1 or higher, you can probably stop logging WireGuard to a file and use the above `[journald:://wireguard]` input instead.
